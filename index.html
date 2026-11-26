@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sofra Zamanlayıcı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🦃 Sofra Zamanlayıcı</h1>
+    <p>Tek fırın, birkaç ocak gözü, iki el. Yemekleri yaz; hangisine ne zaman başlaman gerektiğini geriye doğru hesaplayayım ki hepsi aynı anda sıcak sofraya gelsin.</p>
+  </header>
+
+  <main>
+    <section class="sol">
+      <div class="kart">
+        <h2>Mutfak</h2>
+        <div class="izgara dort">
+          <label>Sofra saati <input id="sofra" inputmode="numeric" placeholder="18:00"></label>
+          <label>Fırın rafı <input id="raf" inputmode="numeric"></label>
+          <label>Ocak gözü <input id="goz" inputmode="numeric"></label>
+          <label>Aşçı sayısı <input id="el" inputmode="numeric"></label>
+        </div>
+      </div>
+
+      <div class="kart">
+        <h2>Yemekler</h2>
+        <div class="tablo-kap">
+          <table class="yemekler">
+            <thead><tr><th>Yemek</th><th>Hazırlık</th><th>Pişirme</th><th>Nerede</th><th>°C</th><th>Dinlenme</th><th>Sıcak kalır</th><th></th></tr></thead>
+            <tbody id="yemekler"></tbody>
+          </table>
+        </div>
+        <div class="dugmeler">
+          <button type="button" id="ekle" class="ikinci">+ Yemek</button>
+          <button type="button" id="ornek" class="ikinci">Örnek koy</button>
+        </div>
+        <p class="not">Süreler dakika. <b>Dinlenme:</b> pişirmeden sonra sofraya kadar beklemesi gereken süre (hindi dinlenir, turta soğur). <b>Sıcak kalır:</b> sofradan en fazla kaç dakika önce hazır olabilir. Her şey sadece bu tarayıcıda duruyor.</p>
+      </div>
+
+      <div class="kart">
+        <h2>Hindi hesabı</h2>
+        <label class="satir">Ağırlık (kg) <input id="kg" inputmode="decimal" placeholder="6"></label>
+        <p class="not" id="hindi"></p>
+      </div>
+    </section>
+
+    <section class="sag">
+      <div class="kart ozet" id="ozet"></div>
+      <div class="kart">
+        <h2>Zaman çizelgesi</h2>
+        <div id="cizelge"></div>
+      </div>
+      <div class="kart">
+        <h2>Adım adım</h2>
+        <ol class="adimlar" id="adimlar"></ol>
+        <div class="dugmeler"><button type="button" id="yazdir" class="ikinci">🖨 Listeyi yazdır</button></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
