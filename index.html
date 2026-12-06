@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
 <html lang="tr">
 <head>
   <meta charset="utf-8">
@@ -6,7 +7,97 @@
   <title>Sofra Zamanlayıcı</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+:root {
+  --ink: #0d0709; --ink2: #1a0d10; --border: #3a1a1e; --cream: #fff1d2;
+  --gold: #ffcf3a; --red: #c8322b; --teal: #5fd7ff; --green: #5fcf7a; --orange: #ff8a3d;
+  --soft: #c9b9a0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--cream); font-family: Rubik, system-ui, sans-serif; }
+header { padding: 22px 28px 6px; }
+h1 { margin: 0; font-size: 30px; font-weight: 800; color: var(--orange); }
+header p { margin: 6px 0 0; color: var(--soft); max-width: 900px; }
+main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; padding: 14px 28px 28px; align-items: start; }
+.sol, .sag { min-width: 0; }
+.kart { background: var(--ink2); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; min-width: 0; }
+.kart h2 { margin: 0 0 12px; font-size: 18px; color: var(--gold); }
+.not { color: var(--soft); font-size: 13px; margin: 10px 0 0; line-height: 1.45; }
+.not b { color: var(--cream); }
+
+button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 9px 14px; cursor: pointer; background: var(--orange); color: var(--ink); }
+button:hover:not(:disabled) { filter: brightness(1.1); }
+button:disabled { opacity: 0.4; cursor: default; }
+.ikinci { background: var(--ink); color: var(--cream); border: 1px solid var(--border); }
+.kucuk { background: none; color: var(--soft); padding: 2px 6px; font-size: 16px; }
+input, select { font: inherit; color: var(--cream); background: var(--ink); border: 1px solid var(--border); border-radius: 8px; padding: 6px 7px; width: 100%; min-width: 0; }
+input:disabled { opacity: 0.3; }
+input:focus, select:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+input.hatali { border-color: var(--red); }
+label { display: grid; gap: 4px; font-size: 13px; color: var(--soft); min-width: 0; }
+label.satir { grid-template-columns: auto 110px; align-items: center; gap: 10px; }
+.izgara { display: grid; gap: 12px; }
+.izgara.dort { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dugmeler { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+.tablo-kap { overflow-x: auto; }
+table { border-collapse: collapse; }
+.yemekler { width: 100%; min-width: 600px; font-size: 13.5px; }
+.yemekler th { text-align: left; font-size: 11.5px; color: var(--soft); font-weight: 600; padding: 0 4px 6px 0; white-space: nowrap; }
+.yemekler td { padding: 2px 4px 2px 0; }
+.yemekler input.ad { min-width: 120px; font-weight: 600; }
+.yemekler input.dk { width: 58px; text-align: right; }
+.yemekler select { width: 76px; padding: 6px 4px; }
+
+.ozet { border-color: var(--orange); }
+.ozet.iyi { border-color: #2f6b3d; } .ozet.iyi .dev { color: var(--green); }
+.ozet.uyari { border-color: var(--orange); }
+.dev { font-size: 48px; font-weight: 800; color: var(--orange); line-height: 1.05; }
+.dev small { font-size: 17px; color: var(--cream); font-weight: 600; margin-left: 4px; }
+.kutular { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.kutular div { background: var(--ink); border: 1px solid var(--border); border-radius: 12px; padding: 10px; min-width: 0; }
+.kutular b { display: block; font-size: 17px; font-weight: 800; overflow-wrap: anywhere; }
+.kutular span { font-size: 12px; color: var(--soft); }
+.uyari-satir { font-size: 13.5px; margin: 10px 0 0; color: #ffc9a8; line-height: 1.45; }
+
+.grafik { width: 100%; height: auto; display: block; }
+.grafik .ad { fill: var(--cream); font-size: 12px; font-weight: 600; }
+.grafik .ad.soguk { fill: #ff8f86; }
+.grafik .eksen { fill: var(--soft); font-size: 11px; }
+.grafik .derece { fill: var(--orange); font-size: 11px; font-weight: 700; }
+.lejant { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--soft); margin-top: 6px; }
+.lejant i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+
+.adimlar { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 14px; }
+.adimlar li { display: grid; grid-template-columns: 52px 1fr; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+.adimlar time { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--gold); }
+.adimlar li.t-isit span { color: var(--orange); }
+.adimlar li.t-cikar span { color: var(--soft); }
+.adimlar li.t-sofra { border-bottom: 0; }
+.adimlar li.t-sofra span { font-weight: 800; color: var(--green); }
+
+@media (max-width: 1000px) {
+  header { padding: 18px 16px 4px; }
+  main { grid-template-columns: minmax(0, 1fr); padding: 12px 16px 24px; }
+  .sag { display: contents; }
+  .sag .ozet { order: -2; }
+  .sag .ozet + .kart { order: -1; }
+}
+@media (max-width: 520px) {
+  .izgara.dort { grid-template-columns: 1fr 1fr; }
+  .dev { font-size: 40px; }
+  .kutular { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media print {
+  body { background: #fff; color: #000; }
+  header p, .sol, .ozet, .sag > .kart:nth-child(2), .dugmeler { display: none !important; }
+  main { display: block; padding: 0; }
+  .kart { background: #fff; border: 0; }
+  h1, .kart h2, .adimlar time { color: #000; }
+  .adimlar li span { color: #000 !important; }
+}
+</style>
 </head>
 <body>
   <header>
@@ -62,6 +153,377 @@
     </section>
   </main>
 
-  <script type="module" src="app.mjs"></script>
+  <script type="module">
+// ---- core.mjs ----
+const __core = (() => {
+// Sofra Zamanlayıcı: birden çok yemeği tek fırın, birkaç ocak gözü ve sınırlı elle,
+// hepsi sofra saatinde sıcak olacak şekilde geriye doğru yerleştirir.
+// Bütün süreler dakika; saatler gece yarısından bu yana dakika. Plan 5 dakikalık adımlarla kurulur.
+
+const ADIM = 5;
+const ISITMA = 15;   // fırının yeni bir dereceye ısınması (dakika)
+const HAZIRLIK_ONCE = 60;   // hazırlık pişirmeden en fazla bu kadar önce bitebilir (doğranmış sebze bekleyebilir)
+const yukari = d => Math.ceil(Math.max(0, d) / ADIM) * ADIM;
+
+// yemek: { ad, hazirlik, pisirme, kaynak: 'firin' | 'ocak' | 'yok', derece, dinlenme, sicak }
+//   hazirlik: ellerin meşgul olduğu süre (doğrama, karıştırma)
+//   pisirme:  fırında ya da ocakta geçen süre ('yok' ise sadece bekler, ör. buzdolabında)
+//   dinlenme: pişirmeden sonra sofraya kadar beklemesi gereken süre (hindi dinlenir, turta soğur)
+//   sicak:    sofradan en fazla kaç dakika önce hazır olabilir (sonrası soğur / bayatlar)
+// mutfak: { raf (fırına aynı anda giren kap), goz (ocak gözü), el (aynı anda yapılabilen hazırlık) }
+
+function normalize(y) {
+  return {
+    ...y,
+    hazirlik: yukari(y.hazirlik), pisirme: yukari(y.pisirme), dinlenme: yukari(y.dinlenme ?? 0), sicak: Math.max(0, Math.floor((y.sicak ?? 0) / ADIM) * ADIM),
+  };
+}
+
+// Kaynak tablosu: her 5 dakikalık dilim için fırın derecesi, dolu raf, dolu göz, meşgul el
+function yeniTablo() { return new Map(); }
+function dilim(tablo, t) { let d = tablo.get(t); if (!d) { d = { derece: null, raf: 0, goz: 0, el: 0 }; tablo.set(t, d); } return d; }
+const oku = (tablo, t) => tablo.get(t) ?? { derece: null, raf: 0, goz: 0, el: 0 };
+
+// Bir yemeğin bitiş anı F'ye göre aralıkları
+function araliklar(y, F) {
+  const pisirmeBit = F - y.dinlenme;
+  const pisirmeBas = pisirmeBit - y.pisirme;
+  const isitmaBas = y.kaynak === 'firin' && y.pisirme > 0 ? pisirmeBas - ISITMA : null;
+  return { hazirlikBas: pisirmeBas - y.hazirlik, hazirlikBit: pisirmeBas, pisirmeBas, pisirmeBit, bitis: F, isitmaBas };
+}
+
+function elBos(tablo, bas, bit, mutfak) {
+  for (let t = bas; t < bit; t += ADIM) if (oku(tablo, t).el + 1 > mutfak.el) return false;
+  return true;
+}
+function kaynakBos(tablo, y, a, mutfak) {
+  if (y.kaynak === 'firin' && y.pisirme > 0) {
+    for (let t = a.isitmaBas; t < a.pisirmeBit; t += ADIM) {
+      const d = oku(tablo, t);
+      if (d.derece !== null && d.derece !== y.derece) return false;
+      if (t >= a.pisirmeBas && d.raf + 1 > mutfak.raf) return false;
+    }
+  }
+  if (y.kaynak === 'ocak') for (let t = a.pisirmeBas; t < a.pisirmeBit; t += ADIM) if (oku(tablo, t).goz + 1 > mutfak.goz) return false;
+  return true;
+}
+function yaz(tablo, y, a) {
+  for (let t = a.hazirlikBas; t < a.hazirlikBit; t += ADIM) dilim(tablo, t).el++;
+  if (y.kaynak === 'firin' && y.pisirme > 0) for (let t = a.isitmaBas; t < a.pisirmeBit; t += ADIM) { const d = dilim(tablo, t); d.derece = y.derece; if (t >= a.pisirmeBas) d.raf++; }
+  if (y.kaynak === 'ocak') for (let t = a.pisirmeBas; t < a.pisirmeBit; t += ADIM) dilim(tablo, t).goz++;
+}
+
+// Sıra: önce sıcak penceresi dar olanlar, aynı genişlikte fırın işleri önce, sonra uzun olanlar.
+function siraAnahtari(y) { return [y.sicak, y.kaynak === 'firin' ? 0 : 1, -(y.hazirlik + y.pisirme + y.dinlenme)]; }
+
+// Önce sıra anahtarıyla bir plan kurarım. Sonra soğuk kalan her yemeği sıranın başına alıp yeniden denerim;
+// daha çok yemeği sıcak yetiştiren (eşitse soğuma süresi toplamı az olan) planı tutarım. En fazla 4 tur.
+function planla(yemekler, mutfak, sofra, { iyilestir = true } = {}) {
+  const ys = yemekler.map((y, i) => ({ ...normalize(y), i }));
+  let sira = ys.slice().sort((a, b) => { const x = siraAnahtari(a), z = siraAnahtari(b); for (let k = 0; k < x.length; k++) if (x[k] !== z[k]) return x[k] - z[k]; return a.i - b.i; });
+  let enIyi = sirayla(ys, sira, mutfak, sofra);
+  for (let tur = 0; iyilestir && tur < 4; tur++) {
+    let gelisti = false;
+    for (const y of enIyi.yemekler.filter(x => x.sigmadi || !x.sicakKalir)) {
+      const yeniSira = [ys[y.i], ...enIyi.sira.filter(x => x.i !== y.i)];
+      const aday = sirayla(ys, yeniSira, mutfak, sofra);
+      if (dahaIyi(aday, enIyi)) { enIyi = aday; gelisti = true; }
+    }
+    if (!gelisti) break;
+  }
+  return enIyi;
+}
+function puan(plan) {
+  let sicak = 0, soguma = 0;
+  for (const y of plan.yemekler) {
+    if (y.sigmadi) { soguma += 1e6; continue; }
+    if (y.sicakKalir) sicak++; else soguma += y.erken - y.sicak;
+  }
+  return { sicak, soguma, sure: plan.sofra - plan.baslangic };
+}
+function dahaIyi(a, b) {
+  const x = puan(a), z = puan(b);
+  if (x.sicak !== z.sicak) return x.sicak > z.sicak;
+  if (x.soguma !== z.soguma) return x.soguma < z.soguma;
+  return x.sure < z.sure;
+}
+function sirayla(ys, sira, mutfak, sofra) {
+  const tablo = yeniTablo();
+  const sonuc = new Array(ys.length);
+  const ENGEC = 24 * 60;   // en fazla bir gün önceye kadar ara
+  for (const y of sira) {
+    let yer = null;
+    for (let F = sofra; F >= sofra - ENGEC; F -= ADIM) {
+      const a = araliklar(y, F);
+      if (!kaynakBos(tablo, y, a, mutfak)) continue;
+      // Hazırlık için elleri boş en geç zamanı ara (pişirmeden hemen önce ya da en fazla HAZIRLIK_ONCE dakika önce)
+      for (let kay = 0; kay <= HAZIRLIK_ONCE; kay += ADIM) {
+        const bit = a.pisirmeBas - kay;
+        if (elBos(tablo, bit - y.hazirlik, bit, mutfak)) { yer = { ...a, hazirlikBas: bit - y.hazirlik, hazirlikBit: bit }; break; }
+      }
+      if (yer) break;
+    }
+    if (!yer) { sonuc[y.i] = { ...y, sigmadi: true }; continue; }
+    yaz(tablo, y, yer);
+    sonuc[y.i] = { ...y, ...yer, erken: sofra - yer.bitis, sicakKalir: sofra - yer.bitis <= y.sicak };
+  }
+  // Fırın ısıtma başlamadan hemen önce zaten aynı derecedeyse "ısıt" adımı gereksiz
+  for (const y of sonuc) {
+    if (!y || y.sigmadi || y.isitmaBas === null || y.isitmaBas === undefined) continue;
+    y.isitmaGerek = oku(tablo, y.isitmaBas - ADIM).derece !== y.derece;
+  }
+  const yerlesen = sonuc.filter(s => !s.sigmadi);
+  const baslangic = yerlesen.length ? Math.min(...yerlesen.map(s => Math.min(s.hazirlikBas, s.isitmaBas ?? Infinity))) : sofra;
+  return { yemekler: sonuc, baslangic, sofra, firin: firinCizelgesi(tablo), adimlar: adimlar(sonuc), tablo, sira };
+}
+
+// Fırının derece değişimleri: [{ bas, bit, derece }]
+function firinCizelgesi(tablo) {
+  const anlar = [...tablo.keys()].filter(t => tablo.get(t).derece !== null).sort((a, b) => a - b);
+  const parca = [];
+  for (const t of anlar) {
+    const d = tablo.get(t).derece, son = parca.at(-1);
+    if (son && son.bit === t && son.derece === d) son.bit = t + ADIM;
+    else parca.push({ bas: t, bit: t + ADIM, derece: d });
+  }
+  return parca;
+}
+
+// İnsanın okuyacağı adım listesi, saate göre sıralı
+function adimlar(plan) {
+  const liste = [];
+  const ekle = (t, metin, tur) => liste.push({ t, metin, tur });
+  for (const y of plan) {
+    if (y.sigmadi) continue;
+    if (y.hazirlik > 0) ekle(y.hazirlikBas, `${y.ad}: hazırlığa başla (${y.hazirlik} dk)${y.hazirlikBit < y.pisirmeBas ? ', sonra beklesin' : ''}`, 'el');
+    if (y.kaynak === 'firin' && y.pisirme > 0) {
+      if (y.isitmaGerek !== false) ekle(y.isitmaBas, `Fırını ${y.derece}°C'ye ayarla (${y.ad} için)`, 'isit');
+      ekle(y.pisirmeBas, `${y.ad}: fırına koy (${y.pisirme} dk)`, 'firin');
+      ekle(y.pisirmeBit, `${y.ad}: fırından çıkar${y.dinlenme ? `, ${y.dinlenme} dk dinlensin` : ''}`, 'cikar');
+    } else if (y.kaynak === 'ocak' && y.pisirme > 0) {
+      ekle(y.pisirmeBas, `${y.ad}: ocağa koy (${y.pisirme} dk)`, 'ocak');
+      ekle(y.pisirmeBit, `${y.ad}: ocaktan al${y.dinlenme ? `, ${y.dinlenme} dk beklesin` : ''}`, 'cikar');
+    } else if (y.pisirme > 0) {
+      ekle(y.pisirmeBas, `${y.ad}: bekletmeye başla (${y.pisirme} dk)`, 'bekle');
+    }
+  }
+  liste.sort((a, b) => a.t - b.t || sirala(a.tur) - sirala(b.tur));
+  return liste;
+}
+const sirala = tur => ({ cikar: 0, isit: 1, el: 2, firin: 3, ocak: 4, bekle: 5 }[tur] ?? 9);
+
+// Plan doğrulayıcı (testler için): kaynak sınırları aşılmış mı, bitişler sofradan sonra mı?
+function denetle(plan, mutfak) {
+  const hatalar = [];
+  const ys = plan.yemekler.filter(y => !y.sigmadi);
+  const anlar = new Set();
+  for (const y of ys) for (let t = Math.min(y.hazirlikBas, y.isitmaBas ?? Infinity); t < y.pisirmeBit; t += ADIM) anlar.add(t);
+  for (const t of anlar) {
+    let el = 0, raf = 0, goz = 0; const dereceler = new Set();
+    for (const y of ys) {
+      if (t >= y.hazirlikBas && t < y.hazirlikBit) el++;
+      if (y.kaynak === 'firin' && y.pisirme > 0) {
+        if (t >= y.isitmaBas && t < y.pisirmeBit) dereceler.add(y.derece);
+        if (t >= y.pisirmeBas && t < y.pisirmeBit) raf++;
+      }
+      if (y.kaynak === 'ocak' && t >= y.pisirmeBas && t < y.pisirmeBit) goz++;
+    }
+    if (el > mutfak.el) hatalar.push(`${t}: el`);
+    if (raf > mutfak.raf) hatalar.push(`${t}: raf`);
+    if (goz > mutfak.goz) hatalar.push(`${t}: göz`);
+    if (dereceler.size > 1) hatalar.push(`${t}: iki derece`);
+  }
+  for (const y of ys) {
+    if (y.bitis > plan.sofra) hatalar.push(`${y.ad}: sofradan sonra`);
+    if (y.hazirlikBit > y.pisirmeBas || y.pisirmeBas - y.hazirlikBit > HAZIRLIK_ONCE) hatalar.push(`${y.ad}: hazırlık zamanı`);
+  }
+  return hatalar;
+}
+
+// ---------- Hindi yardımcısı ----------
+// Dolgusuz hindi, 165°C (325°F) fırında yaklaşık pişme süresi aralığı. Kaynak: ABD Tarım Bakanlığı (USDA) gıda güvenliği tablosu
+// (8–12 lb: 2¾–3 sa, 12–14: 3–3¾, 14–18: 3¾–4¼, 18–20: 4¼–4½, 20–24: 4½–5). Pound'u kg'a çeviriyorum.
+const LB = 0.45359237;
+const HINDI = [[8, 12, 165, 180], [12, 14, 180, 225], [14, 18, 225, 255], [18, 20, 255, 270], [20, 24, 270, 300]];
+function hindiSuresi(kg) {
+  const lb = kg / LB;
+  const satir = HINDI.find(([a, b]) => lb >= a && lb <= b);
+  if (!satir) return null;
+  return { enAz: satir[2], enCok: satir[3] };
+}
+// Buzdolabında çözme: her 4–5 lb (yaklaşık 2 kg) için 1 gün
+function cozmeGunu(kg) { return Math.ceil(kg / (4 * LB)); }
+
+// ---------- Saat ----------
+function saatOku(yazi) {
+  const m = String(yazi).trim().match(/^([01]?\d|2[0-3])[:.]([0-5]\d)$/);
+  return m ? +m[1] * 60 + +m[2] : null;
+}
+function saatYaz(dk) {
+  const g = Math.floor(dk / 1440), t = ((dk % 1440) + 1440) % 1440;
+  const s = `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+  return g < 0 ? `dün ${s}` : s;
+}
+function sureYaz(dk) {
+  const s = Math.floor(dk / 60), d = dk % 60;
+  return s ? `${s} sa${d ? ` ${d} dk` : ''}` : `${d} dk`;
+}
+
+// ---------- Uydurma örnek: altı kişilik bir şükran sofrası ----------
+const ORNEK = {
+  sofra: 18 * 60,
+  mutfak: { raf: 2, goz: 4, el: 1 },
+  yemekler: [
+    { ad: 'Hindi (6 kg)', hazirlik: 30, pisirme: 210, kaynak: 'firin', derece: 165, dinlenme: 30, sicak: 30 },
+    { ad: 'İç pilav', hazirlik: 25, pisirme: 45, kaynak: 'firin', derece: 165, dinlenme: 0, sicak: 30 },
+    { ad: 'Fırın patates', hazirlik: 20, pisirme: 40, kaynak: 'firin', derece: 200, dinlenme: 0, sicak: 10 },
+    { ad: 'Balkabağı turtası', hazirlik: 30, pisirme: 55, kaynak: 'firin', derece: 180, dinlenme: 120, sicak: 300 },
+    { ad: 'Patates püresi', hazirlik: 20, pisirme: 25, kaynak: 'ocak', derece: null, dinlenme: 0, sicak: 15 },
+    { ad: 'Yeşil fasulye', hazirlik: 15, pisirme: 15, kaynak: 'ocak', derece: null, dinlenme: 0, sicak: 10 },
+    { ad: 'Kızılcık sosu', hazirlik: 10, pisirme: 15, kaynak: 'ocak', derece: null, dinlenme: 60, sicak: 240 },
+  ],
+};
+
+return { ADIM, HAZIRLIK_ONCE, ISITMA, ORNEK, adimlar, araliklar, cozmeGunu, denetle, hindiSuresi, planla, puan, saatOku, saatYaz, siraAnahtari, sureYaz };
+})();
+// ---- app.mjs ----
+const { planla, hindiSuresi, cozmeGunu, saatOku, saatYaz, sureYaz, ORNEK } = __core;
+
+const $ = id => document.getElementById(id);
+const ANAHTAR = 'sofra-zamanlayici-v1';
+const kacama = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const RENK = { el: '#fff1d2', isit: '#7a4a2a', firin: '#ff8a3d', ocak: '#5fd7ff', yok: '#c9a0ff', dinlen: '#5a4038' };
+
+let veri = structuredClone(ORNEK);
+function kaydet() { try { localStorage.setItem(ANAHTAR, JSON.stringify(veri)); } catch { /* özel pencere */ } }
+function yukle() {
+  try {
+    const d = JSON.parse(localStorage.getItem(ANAHTAR) || 'null');
+    if (!Array.isArray(d?.yemekler) || !d.yemekler.length) return;
+    const dk = (v, ust = 1440) => (Number.isInteger(v) && v >= 0 && v <= ust ? v : 0);
+    veri = {
+      sofra: dk(d.sofra, 1439) || ORNEK.sofra,
+      mutfak: { raf: Math.min(6, Math.max(1, dk(d.mutfak?.raf, 6) || 2)), goz: Math.min(8, Math.max(1, dk(d.mutfak?.goz, 8) || 4)), el: Math.min(4, Math.max(1, dk(d.mutfak?.el, 4) || 1)) },
+      yemekler: d.yemekler.slice(0, 20).map(y => ({
+        ad: String(y.ad ?? 'Yemek').slice(0, 40), hazirlik: dk(y.hazirlik, 600), pisirme: dk(y.pisirme, 720),
+        kaynak: ['firin', 'ocak', 'yok'].includes(y.kaynak) ? y.kaynak : 'yok',
+        derece: Number.isInteger(y.derece) && y.derece >= 50 && y.derece <= 300 ? y.derece : 180,
+        dinlenme: dk(y.dinlenme, 1440), sicak: dk(y.sicak, 1440),
+      })),
+    };
+  } catch { /* bozuk kayıt */ }
+}
+
+// ---------- Form ----------
+function formuDoldur() {
+  $('sofra').value = saatYaz(veri.sofra);
+  $('raf').value = veri.mutfak.raf; $('goz').value = veri.mutfak.goz; $('el').value = veri.mutfak.el;
+  tabloCiz();
+}
+$('sofra').oninput = () => { const v = saatOku($('sofra').value); $('sofra').classList.toggle('hatali', v === null); if (v !== null) { veri.sofra = v; degisti(); } };
+for (const [id, ust] of [['raf', 6], ['goz', 8], ['el', 4]]) {
+  $(id).oninput = () => { const v = Number($(id).value), iyi = Number.isInteger(v) && v >= 1 && v <= ust; $(id).classList.toggle('hatali', !iyi); if (iyi) { veri.mutfak[id] = v; degisti(); } };
+}
+
+function tabloCiz() {
+  $('yemekler').innerHTML = veri.yemekler.map((y, i) => `<tr data-i="${i}">
+    <td><input class="ad" data-k="ad" value="${kacama(y.ad)}" maxlength="40" aria-label="${i + 1}. yemeğin adı"></td>
+    <td><input class="dk" data-k="hazirlik" inputmode="numeric" value="${y.hazirlik}" aria-label="${kacama(y.ad)} hazırlık dakikası"></td>
+    <td><input class="dk" data-k="pisirme" inputmode="numeric" value="${y.pisirme}" aria-label="${kacama(y.ad)} pişirme dakikası"></td>
+    <td><select data-k="kaynak" aria-label="${kacama(y.ad)} nerede pişiyor">${[['firin', 'Fırın'], ['ocak', 'Ocak'], ['yok', 'Bekler']].map(([v, a]) => `<option value="${v}" ${y.kaynak === v ? 'selected' : ''}>${a}</option>`).join('')}</select></td>
+    <td><input class="dk" data-k="derece" inputmode="numeric" value="${y.kaynak === 'firin' ? y.derece ?? 180 : ''}" ${y.kaynak === 'firin' ? '' : 'disabled'} aria-label="${kacama(y.ad)} fırın derecesi"></td>
+    <td><input class="dk" data-k="dinlenme" inputmode="numeric" value="${y.dinlenme}" aria-label="${kacama(y.ad)} dinlenme dakikası"></td>
+    <td><input class="dk" data-k="sicak" inputmode="numeric" value="${y.sicak}" aria-label="${kacama(y.ad)} kaç dakika sıcak kalır"></td>
+    <td><button class="kucuk" data-sil="${i}" aria-label="${kacama(y.ad)} sil" ${veri.yemekler.length <= 1 ? 'disabled' : ''}>×</button></td></tr>`).join('');
+  $('yemekler').querySelectorAll('input, select').forEach(e => {
+    const i = +e.closest('tr').dataset.i, k = e.dataset.k;
+    if (k === 'ad') e.oninput = () => { veri.yemekler[i].ad = e.value.trim() || `Yemek ${i + 1}`; degisti(); };
+    else if (k === 'kaynak') e.onchange = () => { veri.yemekler[i].kaynak = e.value; if (e.value === 'firin' && !veri.yemekler[i].derece) veri.yemekler[i].derece = 180; degisti(true); };
+    else e.oninput = () => {
+      const v = Number(e.value.trim()), ust = k === 'derece' ? 300 : 1440, alt = k === 'derece' ? 50 : 0;
+      const iyi = e.value.trim() !== '' && Number.isInteger(v) && v >= alt && v <= ust;
+      e.classList.toggle('hatali', !iyi);
+      if (iyi) { veri.yemekler[i][k] = v; degisti(); }
+    };
+  });
+  $('yemekler').querySelectorAll('[data-sil]').forEach(b => { b.onclick = () => { veri.yemekler.splice(+b.dataset.sil, 1); degisti(true); }; });
+}
+$('ekle').onclick = () => { if (veri.yemekler.length < 20) { veri.yemekler.push({ ad: `Yemek ${veri.yemekler.length + 1}`, hazirlik: 15, pisirme: 30, kaynak: 'ocak', derece: 180, dinlenme: 0, sicak: 15 }); degisti(true); } };
+$('ornek').onclick = () => { veri = structuredClone(ORNEK); document.querySelectorAll('.hatali').forEach(e => e.classList.remove('hatali')); formuDoldur(); degisti(); };
+$('yazdir').onclick = () => print();
+
+// ---------- Hindi ----------
+$('kg').oninput = () => {
+  const kg = parseFloat($('kg').value.replace(',', '.'));
+  if (!(kg > 0)) { $('hindi').textContent = 'Ağırlığı yaz; dolgusuz bir hindinin 165°C fırında yaklaşık süresini ve buzdolabında kaç günde çözüleceğini söyleyeyim.'; return; }
+  const s = hindiSuresi(kg);
+  $('hindi').innerHTML = s
+    ? `165°C fırında yaklaşık <b>${sureYaz(s.enAz)} – ${sureYaz(s.enCok)}</b>. Buzdolabında çözülmesi yaklaşık <b>${cozmeGunu(kg)} gün</b>. Süre sadece tahmin: pişip pişmediğini en kalın yerinde termometreyle anla (74°C).`
+    : 'Bu ağırlık tablonun dışında (yaklaşık 3,6–10,9 kg arası).';
+};
+
+let zaman = 0;
+function degisti(tablo = false) { kaydet(); if (tablo) tabloCiz(); clearTimeout(zaman); zaman = setTimeout(hesap, 100); }
+
+// ---------- Plan ----------
+function hesap() {
+  const p = planla(veri.yemekler, veri.mutfak, veri.sofra);
+  const soguk = p.yemekler.filter(y => !y.sigmadi && !y.sicakKalir);
+  const sigmayan = p.yemekler.filter(y => y.sigmadi);
+  $('ozet').className = 'kart ozet' + (soguk.length || sigmayan.length ? ' uyari' : ' iyi');
+  $('ozet').innerHTML = `<h2>Sofra ${saatYaz(veri.sofra)}</h2>
+    <div class="dev">${saatYaz(p.baslangic)} <small>mutfağa gir</small></div>
+    <div class="kutular">
+      <div><b>${sureYaz(veri.sofra - p.baslangic)}</b><span>toplam mutfak süresi</span></div>
+      <div><b>${p.yemekler.length - soguk.length - sigmayan.length} / ${p.yemekler.length}</b><span>yemek sıcak yetişiyor</span></div>
+      <div><b>${p.firin.length ? p.firin.map(f => `${f.derece}°`).join(' → ') : '—'}</b><span>fırın sırası</span></div>
+    </div>
+    ${soguk.map(y => `<p class="uyari-satir">⚠️ <b>${kacama(y.ad)}</b> sofradan ${sureYaz(y.erken)} önce bitiyor (en fazla ${sureYaz(y.sicak)} bekleyebilir). ${y.kaynak === 'firin' ? 'Fırın o saatlerde başka derecede meşgul; aynı dereceye almak ya da ikinci bir fırın kullanmak işe yarar.' : 'Ocak ya da eller o saatlerde dolu.'}</p>`).join('')}
+    ${sigmayan.map(y => `<p class="uyari-satir">⚠️ <b>${kacama(y.ad)}</b> son 24 saate sığmadı.</p>`).join('')}`;
+  cizelgeCiz(p);
+  $('adimlar').innerHTML = p.adimlar.map(a => `<li class="t-${a.tur}"><time>${saatYaz(a.t)}</time><span>${kacama(a.metin)}</span></li>`).join('')
+    + `<li class="t-sofra"><time>${saatYaz(veri.sofra)}</time><span>Sofraya 🍽️</span></li>`;
+}
+
+function cizelgeCiz(p) {
+  const ys = p.yemekler.filter(y => !y.sigmadi);
+  const bas = Math.floor(p.baslangic / 60) * 60, son = Math.ceil(p.sofra / 60) * 60;
+  const kap = $('cizelge');
+  const W = Math.max(320, Math.round(kap.clientWidth || 640));
+  const sol = W < 520 ? 92 : 140, sag = 8, satir = 24, ust = 34;
+  const H = ust + ys.length * satir + 26;
+  const X = t => sol + ((t - bas) / Math.max(60, son - bas)) * (W - sol - sag);
+  const kutu = (a, b, y, renk, ek = '') => (b > a ? `<rect x="${X(a).toFixed(1)}" y="${y}" width="${Math.max(1, X(b) - X(a)).toFixed(1)}" height="${satir - 9}" rx="3" fill="${renk}" ${ek}/>` : '');
+  const saatler = [];
+  const adim = (son - bas) / 60 > (W < 520 ? 4 : 8) ? 120 : 60;
+  for (let t = bas; t <= son; t += adim) saatler.push(t);
+  const firinSerit = p.firin.map(f => `${kutu(f.bas, f.bit, 6, '#3a1a1e')}${X(f.bit) - X(f.bas) > 34 ? `<text x="${((X(f.bas) + X(f.bit)) / 2).toFixed(1)}" y="18" text-anchor="middle" class="derece">${f.derece}°</text>` : ''}`).join('');
+  const satirlar = ys.map((y, k) => {
+    const yy = ust + k * satir;
+    const pis = y.kaynak === 'firin' ? RENK.firin : y.kaynak === 'ocak' ? RENK.ocak : RENK.yok;
+    return `<text x="${sol - 8}" y="${yy + 11}" text-anchor="end" class="ad${y.sicakKalir ? '' : ' soguk'}">${kacama(y.ad.length > (W < 520 ? 11 : 20) ? y.ad.slice(0, W < 520 ? 10 : 19) + '…' : y.ad)}</text>
+      ${kutu(y.hazirlikBas, y.hazirlikBit, yy, RENK.el)}
+      ${y.isitmaGerek ? kutu(y.isitmaBas, y.pisirmeBas, yy, RENK.isit) : ''}
+      ${kutu(y.pisirmeBas, y.pisirmeBit, yy, pis)}
+      ${kutu(y.pisirmeBit, y.bitis, yy, RENK.dinlen)}
+      ${y.bitis < p.sofra ? kutu(y.bitis, p.sofra, yy + 6, y.sicakKalir ? '#2a1418' : '#5a1f1c') : ''}`;
+  }).join('');
+  kap.innerHTML = `<svg class="grafik" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Yemeklerin zaman çizelgesi">
+    <text x="${sol - 8}" y="18" text-anchor="end" class="ad">Fırın</text>${firinSerit}
+    ${saatler.map(t => `<line x1="${X(t).toFixed(1)}" x2="${X(t).toFixed(1)}" y1="${ust - 4}" y2="${H - 20}" stroke="#2a1418"/><text x="${X(t).toFixed(1)}" y="${H - 6}" text-anchor="${t + adim > son ? 'end' : 'middle'}" class="eksen">${saatYaz(t)}</text>`).join('')}
+    ${satirlar}
+    <line x1="${X(p.sofra).toFixed(1)}" x2="${X(p.sofra).toFixed(1)}" y1="2" y2="${H - 20}" stroke="#ffcf3a" stroke-width="2"/>
+  </svg>
+  <div class="lejant"><span><i style="background:${RENK.el}"></i>hazırlık</span><span><i style="background:${RENK.isit}"></i>fırın ısınıyor</span><span><i style="background:${RENK.firin}"></i>fırında</span><span><i style="background:${RENK.ocak}"></i>ocakta</span><span><i style="background:${RENK.dinlen}"></i>dinleniyor</span><span><i style="background:#5a1f1c"></i>soğuyor</span><span><i style="background:#ffcf3a"></i>sofra</span></div>`;
+}
+
+let boyut = 0;
+addEventListener('resize', () => { clearTimeout(boyut); boyut = setTimeout(hesap, 120); });
+
+if (!new URLSearchParams(location.search).has('ornek')) yukle();
+formuDoldur();
+$('kg').value = '6'; $('kg').oninput();
+hesap();
+</script>
 </body>
 </html>

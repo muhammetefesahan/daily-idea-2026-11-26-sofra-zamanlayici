@@ -8,7 +8,7 @@ Aklıma bu geldi: kalabalık bir sofrada her yemeğin tarifi kendi süresini sö
 
 ## Ben nasıl kullanıyorum?
 
-1. Klasörde `python3 -m http.server 8000` komutunu çalıştırıp tarayıcıda `http://localhost:8000` adresini açıyorum. (`?ornek` eklersem altı kişilik uydurma bir sofra açılıyor.)
+1. `index.html` dosyasına çift tıklıyorum; sayfa tarayıcıda açılıyor, sunucu gerekmiyor. (Adres çubuğundaki adresin sonuna `?ornek` eklersem altı kişilik uydurma bir sofra açılıyor.)
 2. **Mutfak** kartına sofra saatini, fırına aynı anda kaç kap girdiğini, kaç ocak gözü olduğunu ve kaç kişinin hazırlık yapabildiğini yazıyorum.
 3. **Yemekler** tablosuna her yemek için şunları yazıyorum:
    - hazırlık süresi,
@@ -23,6 +23,7 @@ Aklıma bu geldi: kalabalık bir sofrada her yemeğin tarifi kendi süresini sö
 
 ## Ben içeride ne yaptım?
 
+- **Tek dosya:** `index.html` her şeyin içine gömülü olduğu tek bir dosya, çift tıklayınca açılsın diye (tarayıcılar dosyadan açılan sayfada ayrı JavaScript modül dosyasını yüklemiyor). Sayfanın iskeleti `sayfa.html`'de, stiller `style.css`'te, kod `core.mjs` ve `app.mjs`'te; `node yap.mjs` bunları birleştirip `index.html`'i üretiyor. Kaynaklardan birini değiştirirsem `node yap.mjs`'i yeniden çalıştırıyorum.
 - `core.mjs` bütün planı kuruyor, `app.mjs` sadece ekranı çiziyor.
 - **Zaman:** her şeyi 5 dakikalık dilimlerle düşünüyorum ve süreleri 5 dakikaya yukarı yuvarlıyorum.
 - **Kaynaklar:** her dilim için fırının derecesini, dolu rafı, dolu ocak gözünü ve meşgul eli tutuyorum.
